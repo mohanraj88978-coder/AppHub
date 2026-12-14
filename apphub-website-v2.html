@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Hub – Official Android App</title>
+<meta name="description" content="App Hub is an all-in-one Android utility app: Cutter, Opener, Player, Tamil Calendar, File Converter, QR Generator, Time Widgets, Image Editor and Ringtone Setter. Official APK download.">
+<meta name="theme-color" content="#08040A">
+<meta property="og:title" content="App Hub – Official Website">
+<meta property="og:description" content="All-in-one Android utility app. Download the official APK.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF168D'/%3E%3Cpath d='M18 18h12v12H18zM34 18h12v12H34zM18 34h12v12H18zM34 34h12v12H34z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#08040A;--dk:#A90055;--p:#FF168D;--hot:#FF4FA3;--rose:#FF83B9;--pu:#8B3DFF;--t2:#D9C8D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 0%,rgba(169,0,85,.45),transparent 55%),radial-gradient(ellipse at 90% 55%,rgba(139,61,255,.35),transparent 55%),radial-gradient(ellipse at 20% 100%,rgba(255,22,141,.25),transparent 55%),var(--bg)}
+.bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:38px 38px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 80%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 80%)}
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 50%,rgba(255,79,163,.07));backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.15);border-radius:28px;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 -14px 26px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,79,163,.1),0 20px 50px rgba(0,0,0,.5),0 0 34px rgba(255,22,141,.1)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.2),transparent 30%,transparent 72%,rgba(255,131,185,.14))}
+/* top tab bar */
+.bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;width:min(640px,94%);border-radius:999px;padding:6px;display:flex;gap:2px}
+.bar a{flex:1;text-align:center;padding:9px 4px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--t2);white-space:nowrap;transition:.3s;min-height:40px;display:grid;place-items:center}
+.bar a.on{color:#fff;background:linear-gradient(135deg,var(--p),var(--pu));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 4px 16px rgba(255,22,141,.5)}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:40;background:linear-gradient(90deg,var(--rose),var(--p),var(--pu));box-shadow:0 0 12px var(--p)}
+/* rail */
+.rail{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.pan{flex:none;width:100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:92px 0 80px}
+.pan::-webkit-scrollbar{display:none}
+.in{width:min(1100px,90%);margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.pan.top .in{justify-content:center}
+h2{font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.15;margin-bottom:10px}
+.lead{color:var(--t2);max-width:640px}
+.grad{background:linear-gradient(90deg,var(--rose),var(--p),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font:600 1rem system-ui;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--pu));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 8px 26px rgba(255,22,141,.4);transition:transform .3s,box-shadow .3s}
+.btn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 12px 34px rgba(255,22,141,.6)}
+.btn:active{transform:scale(.97)}
+.btn.soon{background:rgba(255,255,255,.08);box-shadow:none;cursor:default;color:var(--rose)}
+.btn.soon:hover{transform:none}
+/* arrows + hint */
+.arr{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.2);transition:.25s}
+.arr svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.arr:hover{box-shadow:0 0 24px rgba(255,22,141,.6)}
+.arr[hidden]{display:none}
+#aL{left:16px}#aR{right:16px}
+.hint{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;font-size:.78rem;color:var(--t2)}
+.hint b{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.hint b.on{background:var(--p);width:22px;border-radius:8px;box-shadow:0 0 10px var(--p)}
+/* 1 */
+.open{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.open h1{font-size:clamp(3.4rem,10vw,7.5rem);line-height:1;letter-spacing:.03em;font-weight:800;filter:drop-shadow(0 0 28px rgba(255,22,141,.45))}
+.open h1 span{display:block}
+.lg{position:relative;justify-self:center;width:min(420px,100%);aspect-ratio:1;display:grid;place-items:center}
+.lg::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(255,22,141,.55),rgba(139,61,255,.3) 50%,transparent 70%);filter:blur(36px)}
+.frame{position:relative;width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;animation:fl 6s ease-in-out infinite}
+.frame svg,.frame img{position:relative;width:56%;height:56%;object-fit:contain;animation:rot 12s ease-in-out infinite}
+.frame::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);animation:sw 5s ease-in-out infinite;pointer-events:none}
+.frame img{width:100%;height:100%;object-fit:cover;animation:none}
+.ico img{width:100%;height:100%;object-fit:cover}
+.ring{position:absolute;inset:3%;border-radius:50%;border:1px dashed rgba(255,131,185,.4)}
+@keyframes fl{50%{transform:translateY(-16px)}}
+@keyframes rot{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes sw{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* 2 */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}
+.ab .glass{padding:36px}
+.pts{display:grid;gap:14px;list-style:none}
+.pts li{display:flex;gap:12px;align-items:flex-start;color:var(--t2);font-size:.93rem;line-height:1.45}.pts b{display:block;color:#fff;font-size:1rem}.sh{margin-bottom:16px;font-size:1.2rem}
+.pts i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,22,141,.25);border:1px solid rgba(255,131,185,.5)}
+.pts svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.note{margin-top:14px;font-size:.88rem;color:var(--rose)}
+/* 3 */
+.dlw{text-align:center;align-items:center}
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;margin-top:22px}.dl{padding:32px 28px}.tg{color:var(--rose);font-weight:600;font-size:1.1rem;margin-bottom:4px}.ig{padding-left:20px;margin-top:12px;display:grid;gap:8px;color:var(--t2)}
+.ico{width:84px;height:84px;margin:0 auto 12px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(135deg,var(--p),var(--pu));box-shadow:0 0 34px rgba(255,22,141,.6),inset 0 1px 2px rgba(255,255,255,.5);overflow:hidden}
+.ico svg,.ico img{width:56%;height:56%;object-fit:contain}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0;text-align:left}
+.meta div{padding:12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);font-size:.95rem}
+.meta small{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--t2)}
+.hash{word-break:break-all;font-size:.76rem;color:var(--t2);margin-top:14px}
+.dnote{margin-top:14px;font-size:.9rem;color:var(--t2)}
+.dnote a{color:var(--rose);text-decoration:underline}
+/* 4 */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card{padding:22px;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),inset 0 -14px 26px rgba(0,0,0,.38),0 24px 56px rgba(255,22,141,.3)}
+.card:active{transform:translateY(-3px) scale(.98)}
+.ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,22,141,.5),rgba(139,61,255,.4));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 20px rgba(255,22,141,.35)}
+.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num{position:absolute;top:14px;right:18px;font-size:1.6rem;font-weight:800;color:rgba(255,131,185,.28)}.card h3{font-size:1.1rem;margin-bottom:4px}
+.card p{color:var(--t2);font-size:.9rem}
+/* 5 */
+.acc{display:grid;gap:12px;margin-top:22px;max-width:860px}
+.q{width:100%;text-align:left;background:none;border:0;color:#fff;font:600 1.03rem system-ui;padding:16px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px}
+.q span{display:flex;align-items:center;gap:12px}
+.q .ic{width:38px;height:38px;border-radius:12px;margin:0;flex:none}
+.q .ic svg{width:20px;height:20px}
+.q>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--rose);stroke-width:2.5;stroke-linecap:round;transition:transform .3s}
+.it.on .q>svg{transform:rotate(45deg)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.it.on .pn{grid-template-rows:1fr}
+.pn>div{overflow:hidden}
+.pb{padding:0 22px 22px}
+.pb ol{padding-left:20px;color:var(--t2);display:grid;gap:6px}
+.tn{margin-top:12px;font-size:.88rem;color:var(--rose)}.shot{margin-top:14px;padding:14px;border:1px dashed rgba(255,131,185,.6);border-radius:16px;text-align:center;font-size:.82rem;color:var(--rose)}
+/* 6 */
+.dv{text-align:center;align-items:center}
+.pf{width:min(560px,100%);padding:38px 30px;margin-top:24px}
+.av{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;font-weight:800;overflow:hidden;background:linear-gradient(135deg,var(--p),var(--pu));box-shadow:0 0 30px rgba(255,22,141,.55),inset 0 1px 2px rgba(255,255,255,.5)}
+.av img{width:100%;height:100%;object-fit:cover}
+.brand{margin-top:16px;font-weight:700;letter-spacing:.12em;color:var(--rose)}
+.copy{margin-top:28px;color:var(--t2);font-size:.85rem}
+/* reveal (re-armed per panel entry only once) */
+.rv{opacity:0;transform:translateX(40px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.pan.act .rv{opacity:1;transform:none}
+@media(max-width:980px){.dlg{grid-template-columns:1fr}.fg{grid-template-columns:repeat(2,1fr)}.ab{grid-template-columns:1fr}.arr{display:none}}
+@media(max-width:680px){
+ .bar{padding:4px}.bar a{font-size:.68rem;padding:8px 2px}
+ .pan{padding:80px 0 70px}
+ .open{grid-template-columns:1.1fr .9fr;gap:8px}
+ .open h1{font-size:clamp(2.6rem,13vw,3.8rem)}
+ .fg{gap:12px}.card{padding:16px}.card p{font-size:.82rem}
+ .ab .glass{padding:24px 20px}.dl,.pf{padding:28px 20px}
+ .q{font-size:.95rem;padding:14px 16px}.pb{padding:0 16px 18px}
+ .hint span{display:none}
+}
+@media(max-width:360px){.fg{grid-template-columns:1fr}.open h1{font-size:2.3rem}.bar a{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="bar glass" id="bar" aria-label="Sections"></nav>
+
+<main class="rail" id="rail">
+<section class="pan top act" id="home" aria-label="App Hub"><div class="in open">
+ <h1 class="grad rv"><span>APP</span><span>HUB</span></h1>
+ <div class="lg rv" style="--d:.2s"><div class="ring" aria-hidden="true"></div><div class="glass frame" id="logoFrame" role="img" aria-label="App Hub logo"></div></div>
+</div></section>
+
+<section class="pan" id="about"><div class="in">
+ <h2 class="rv">About <span class="grad">App Hub</span></h2>
+ <div class="ab">
+  <div class="glass rv" style="--d:.1s"><p class="lead" style="max-width:none">App Hub is an all-in-one Android utility application designed to bring everyday tools, media features, file management, and productivity utilities together in one convenient place.</p><p class="lead" style="margin-top:14px;max-width:none">Instead of installing a separate application for every small task, you can simply open App Hub and choose the tool you need — whether it's trimming a video, opening a document, converting a file, creating a QR code, editing an image, or setting a ringtone.</p><p class="note">Supported formats and available features depend on the tool, Android version, device hardware, and installed capabilities.</p></div>
+  <div class="glass rv" style="--d:.2s"><h3 class="sh">What Makes App Hub Useful?</h3><ul class="pts" id="pts"></ul></div>
+ </div>
+</div></section>
+
+<section class="pan" id="download"><div class="in dlw">
+ <h2 class="rv">Download <span class="grad">App Hub</span></h2>
+ <p class="tg rv" style="--d:.05s">Your Everyday Tools, All in One Place.</p>
+ <p class="lead rv" style="--d:.1s">Get the App Hub Android application directly from our official website.</p>
+ <div class="dlg">
+  <div class="glass dl rv" style="--d:.2s">
+   <div class="ico" id="appIcon"></div>
+   <h3>App Information</h3>
+   <div class="meta" id="meta"></div>
+   <div id="dlSlot"></div>
+   <p class="hash" id="hash"></p>
+  </div>
+  <div class="glass dl rv" style="--d:.3s;text-align:left">
+   <h3>Installation Guide</h3>
+   <ol class="ig"><li>Download the APK file from this official website.</li><li>Open the downloaded APK.</li><li>Allow installation from this source if Android requests permission.</li><li>Tap Install.</li><li>Open App Hub and start exploring.</li></ol>
+   <p class="dnote">Only install APK files obtained from the official App Hub distribution source. Android may display a security warning for applications installed outside Google Play.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="pan" id="features"><div class="in">
+ <h2 class="rv">Explore <span class="grad">App Hub</span> Features</h2>
+ <p class="lead rv" style="--d:.05s">Discover useful tools designed to make everyday tasks easier.</p>
+ <div class="fg" id="fg"></div>
+</div></section>
+
+<section class="pan" id="howto"><div class="in">
+ <h2 class="rv">How to Use <span class="grad">App Hub</span></h2>
+ <p class="lead rv" style="--d:.1s">Explore simple step-by-step guides to use every tool inside App Hub.</p>
+ <div class="acc" id="acc"></div>
+</div></section>
+
+<section class="pan" id="developer"><div class="in dv">
+ <h2 class="rv">Developed <span class="grad">By</span></h2>
+ <div class="glass pf rv" style="--d:.15s">
+  <div class="av" id="av"></div>
+  <h3 id="dn"></h3>
+  <p class="lead" id="di" style="margin:10px auto 0"></p>
+  <p class="brand">APP HUB</p>
+ </div>
+ <p class="copy rv" style="--d:.3s">© 2026 App Hub. All rights reserved.</p>
+</div></section>
+</main>
+
+<button class="arr glass" id="aL" aria-label="Previous section" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="arr glass" id="aR" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="hint glass" id="hint" aria-hidden="true"></div>
+
+<script>
+/* ===== EDIT FOR EVERY RELEASE ===== */
+const CONFIG={
+ version:"1.0.0", versionCode:1, apkFilename:"AppHub-v1.0.0.apk",
+ apkUrl:"https://drive.google.com/file/d/1rrF6lNBwT7w0F6rOqnaHXOASkE2Rr4aX/view?usp=sharing",          // real HTTPS APK link or relative path, e.g. "releases/AppHub-v1.0.0.apk"
+ fileSize:"22MB", minAndroid:"7.11", releaseDate:"14/12/2026", sha256:"",
+ logo:"Logo.jpeg",    // keep Logo.jpeg in the same folder as this HTML (falls back to a placeholder if missing)
+ devName:"Mohan", devPhoto:"",
+ devIntro:"Frontend developer and student who builds practical, good-looking web and mobile tools. App Hub brings several of them together in one Android app."
+};
+const I={
+ cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+ open:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6"/>',
+ play:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>',
+ conv:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/>',
+ time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ ring:'<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9zM13.7 21a2 2 0 01-3.4 0"/>'
+};
+const S=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const $=s=>document.querySelector(s);
+const logoSvg='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>';
+const logo=CONFIG.logo?`<img src="${CONFIG.logo}" alt="App Hub logo" onerror="this.outerHTML=logoSvg">`:logoSvg;
+$("#logoFrame").innerHTML=logo;$("#appIcon").innerHTML=logo;
+
+const chk='<i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>';
+$("#pts").innerHTML=[["Nine Tools in One App","Access multiple everyday utilities from one place."],["Media & Document Tools","Work with supported audio, video, image, and document files."],["File Utilities","Convert and manage supported file formats."],["Time & Calendar Tools","Access clocks, timers, countdowns, and Tamil calendar features."],["Simple Experience","Explore different tools through one convenient interface."],["Local Processing","Use on-device processing for features that support offline operation."]].map(t=>`<li>${chk}<span><b>${t[0]}</b>${t[1]}</span></li>`).join("");
+
+$("#meta").innerHTML=[["Application","App Hub"],["Platform","Android"],["Version",CONFIG.version],["APK Size",CONFIG.fileSize||"—"],["Minimum Android",CONFIG.minAndroid||"—"],["Last Updated",CONFIG.releaseDate||"—"]].map(m=>`<div><small>${m[0]}</small>${m[1]}</div>`).join("");
+const dIc='<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>';
+$("#dlSlot").innerHTML=CONFIG.apkUrl?`<a class="btn" href="${CONFIG.apkUrl}" download="${CONFIG.apkFilename}">${dIc}DOWNLOAD APK</a>`:`<span class="btn soon" role="status">Coming Soon</span>`;
+if(CONFIG.sha256)$("#hash").textContent="SHA-256: "+CONFIG.sha256;
+
+const F=[["cut","Cutter","Trim your video and audio files with convenient editing controls. Select the required section and export the result."],["open","Opener","Open and view supported PDF, Word, text, and image files in one place."],["play","Player","Enjoy your videos and music with playback controls, subtitle selection, audio track selection, playback gestures, and additional supported features."],["cal","Tamil Calendar","Explore Tamil calendar dates, Tamil months, festivals, and available Panchangam information."],["conv","File Converter","Convert supported image, document, video, and audio formats using on-device conversion tools."],["qr","QR Generator","Create customized QR codes, scan existing codes, and save or share your generated QR images."],["time","Time Widgets","Access digital clocks, analog clocks, world clocks, stopwatch, timer, countdown, and supported home-screen widgets."],["img","Image Editor","Edit your pictures using cropping, resizing, adjustments, filters, text, drawing, and other supported editing tools."],["ring","Ringtone Setter","Trim supported audio files and set them as your ringtone, notification sound, or alarm where Android permits."]];
+$("#fg").innerHTML=F.map((f,i)=>`<article class="glass card rv" style="--d:${.08*i+.1}s"><span class="num">${String(i+1).padStart(2,"0")}</span><div class="ic">${S(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></article>`).join("");
+
+const H=[["cut","Cutter",["Open the Cutter module.","Choose Video Cutter or Audio Cutter.","Select a media file.","Adjust the start and end points.","Preview your selection.","Export the trimmed file."]],
+["open","Opener (Documents and Images)",["Open the Opener module.","Select a supported PDF, Word, text, or image file.","View the selected file.","Use the available viewing controls."],"You can also open supported files from other Android applications using the Android Open With option when App Hub is registered as a compatible application."],
+["play","Player",["Open the Player module or select a supported video/audio file.","Use the playback controls to play or pause.","Swipe on the left side to adjust volume.","Swipe on the right side to adjust brightness.","Swipe horizontally in the centre to seek backward or forward.","Open Settings to select available subtitles and audio tracks.","Use the supported minimize and screenshot options."]],
+["cal","Tamil Calendar",["Open Tamil Calendar.","Browse Tamil and Gregorian dates.","Navigate between months.","Select a date to view available calendar details.","Explore supported festival and Panchangam information."]],
+["conv","File Converter",["Open File Converter.","Tap Select File.","Choose a supported file.","Select an available output format.","Tap Convert.","Find the converted file in the App Hub storage folder."]],
+["qr","QR Generator",["Open QR Generator.","Select the type of QR code you want to create.","Enter the required information.","Customize the QR code if needed.","Generate and preview it.","Save or share the QR image."],"To scan a QR code, open the Scanner and point your camera at the code."],
+["time","Time Widgets",["Open Time Widgets.","Choose Digital Clock, Analog Clock, World Clock, Stopwatch, Timer, or Countdown.","Configure the available settings.","Start or save your selected tool.","Add supported widgets to your Android home screen."]],
+["img","Image Editor",["Open Image Editor.","Select an image.","Choose the editing tool you need.","Adjust the image.","Preview your changes.","Save the edited image."]],
+["ring","Ringtone Setter",["Open Ringtone Setter.","Select a supported audio file.","Preview the audio.","Adjust the trimming section.","Preview the selected audio.","Choose the ringtone, notification, or alarm option.","Grant the required Android permission if requested."]]];
+const plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+$("#acc").innerHTML=H.map((h,i)=>`<div class="glass it rv" style="--d:${.05*i+.1}s"><button class="q" aria-expanded="false"><span><div class="ic">${S(h[0])}</div>${String(i+1).padStart(2,"0")}. ${h[1]}</span>${plus}</button><div class="pn"><div><div class="pb"><ol>${h[2].map(s=>`<li>${s}</li>`).join("")}</ol>${h[3]?`<p class="tn">${h[3]}</p>`:""}<div class="shot">PLACEHOLDER — real ${h[1]} screenshot to be added</div></div></div></div></div>`).join("");
+document.querySelectorAll(".it .q").forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.toggle("on");b.setAttribute("aria-expanded",o)});
+
+$("#dn").textContent=CONFIG.devName;$("#di").textContent=CONFIG.devIntro;
+$("#av").innerHTML=CONFIG.devPhoto?`<img src="${CONFIG.devPhoto}" alt="${CONFIG.devName}">`:CONFIG.devName.trim().charAt(0).toUpperCase();
+
+/* ===== Horizontal navigation ===== */
+const rail=$("#rail"),pans=[...document.querySelectorAll(".pan")],N=pans.length;
+const names=["Home","About","Download","Features","How to Use","Developer"];
+$("#bar").innerHTML=names.map((n,i)=>`<a href="#${pans[i].id}" data-go="${i}">${n}</a>`).join("");
+$("#hint").innerHTML=names.map(()=>"<b></b>").join("")+"<span>Swipe →</span>";
+const tabs=[...document.querySelectorAll("#bar a")],pips=[...document.querySelectorAll("#hint b")];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(N-1,i));rail.scrollTo({left:i*rail.clientWidth})};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(+a.dataset.go)}});
+$("#aL").onclick=()=>go(cur-1);$("#aR").onclick=()=>go(cur+1);
+function sync(){
+ const w=rail.clientWidth,i=Math.round(rail.scrollLeft/w);
+ $("#prog").style.width=(rail.scrollLeft/(w*(N-1))*100)+"%";
+ if(i!==cur||!tabs[i].classList.contains("on")){
+  cur=i;
+  tabs.forEach((t,k)=>{t.classList.toggle("on",k==i);if(k==i)t.setAttribute("aria-current","true");else t.removeAttribute("aria-current")});
+  pips.forEach((p,k)=>p.classList.toggle("on",k==i));
+  pans[i].classList.add("act");
+  $("#aL").hidden=i==0;$("#aR").hidden=i==N-1;
+  const t=tabs[i];t.parentElement.scrollTo?.({left:t.offsetLeft-40});
+ }
+}
+rail.addEventListener("scroll",sync,{passive:true});sync();
+document.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
+/* mouse wheel: scroll sideways unless the panel itself can scroll vertically */
+rail.addEventListener("wheel",e=>{
+ if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+ const p=pans[cur];
+ if(p.scrollHeight>p.clientHeight+2){const atTop=p.scrollTop<=0&&e.deltaY<0,atEnd=p.scrollTop+p.clientHeight>=p.scrollHeight-2&&e.deltaY>0;if(!atTop&&!atEnd)return}
+ e.preventDefault();clearTimeout(rail._t);if(!rail._lock){rail._lock=1;go(cur+(e.deltaY>0?1:-1));rail._t=setTimeout(()=>rail._lock=0,650)}
+},{passive:false});
+addEventListener("resize",()=>rail.scrollTo({left:cur*rail.clientWidth,behavior:"instant"}));
+</script>
+</body>
+</html>
